@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Creator | Document & Problem Help</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f5fb;color:#182033}
+header{background:#18254a;color:white;padding:22px 7%;display:flex;justify-content:space-between;align-items:center}
+header h1{margin:0;color:#8ab4ff}
+main{max-width:850px;margin:30px auto;padding:0 16px}
+.card{background:white;padding:24px;border-radius:16px;margin-bottom:20px;box-shadow:0 5px 20px #18254a12}
+h2{margin-top:0}
+label{display:block;margin:14px 0 6px;font-weight:bold}
+input,select,textarea{width:100%;padding:12px;border:1px solid #ccd2df;border-radius:8px;font:inherit}
+textarea{min-height:110px;resize:vertical}
+button{background:#2459d3;color:white;border:0;border-radius:8px;padding:12px 18px;font-weight:bold;cursor:pointer}
+button:hover{background:#1945ac}
+.note{color:#58647a;font-size:14px;line-height:1.6}
+#result{display:none}
+footer{text-align:center;padding:25px;color:#58647a}
+</style>
+</head>
+<body>
+<header>
+  <h1>Creator</h1>
+  <span>Document & Problem Help</span>
+</header>
+
+<main>
+  <section class="card">
+    <h2>Submit Your Request</h2>
+    <p class="note">Describe your problem and attach your document.
+    We will review it and confirm the final price before starting work.</p>
+
+    <form id="requestForm">
+      <label for="name">Full name</label>
+      <input id="name" required maxlength="100" autocomplete="name">
+
+      <label for="contact">WhatsApp number or email</label>
+      <input id="contact" required maxlength="150"
+             placeholder="Your contact details">
+
+      <label for="category">Select service</label>
+      <select id="category" required>
+        <option value="">Choose a service</option>
+        <option>Document typing or formatting</option>
+        <option>Resume or application</option>
+        <option>Excel work</option>
+        <option>PowerPoint presentation</option>
+        <option>Programming problem</option>
+        <option>Other</option>
+      </select>
+
+      <label for="problem">Explain your problem</label>
+      <textarea id="problem" required maxlength="3000"
+                placeholder="Tell us what help you need"></textarea>
+
+      <label for="document">Attach document (optional)</label>
+      <input id="document" type="file"
+             accept=".pdf,.doc,.docx,.txt,.jpg,.jpeg,.png">
+
+      <p class="note">Demo only: your form and file are not sent to Creator
+      or stored on a server by this page.</p>
+      <button type="submit">Submit Request</button>
+    </form>
+  </section>
+
+  <section class="card" id="result">
+    <h2>Request Preview</h2>
+    <p id="requestDetails"></p>
+    <p><strong>Status:</strong> Awaiting review and final price</p>
+    <p class="note">Payment and solution downloads will be enabled
+    in the connected, secure version after your request is reviewed.</p>
+  </section>
+
+  <section class="card">
+    <h2>Payment Information</h2>
+    <p>The final amount will be confirmed before work begins.</p>
+    <p><strong>UPI contact:</strong> 9529053873</p>
+    <p class="note">Add your genuine UPI QR image here after verifying
+    your payment details. Do not use this demo to collect payments.</p>
+    <p class="note">Never share your UPI PIN or OTP to receive a payment.</p>
+  </section>
+</main>
+
+<footer>© Creator — Document & Digital Assistance</footer>
+
+<script>
+const form = document.getElementById("requestForm");
+
+form.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const name = document.getElementById("name").value.trim();
+  const contact = document.getElementById("contact").value.trim();
+  const category = document.getElementById("category").value;
+  const problem = document.getElementById("problem").value.trim();
+  const file = document.getElementById("document").files[0];
+
+  document.getElementById("requestDetails").textContent =
+    "Name: " + name +
+    " | Contact: " + contact +
+    " | Service: " + category +
+    " | Problem: " + problem +
+    " | Attachment: " + (file ? file.name : "None");
+
+  document.getElementById("result").style.display = "block";
+});
+</script>
+</body>
+</html>
